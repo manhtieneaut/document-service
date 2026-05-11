@@ -14,4 +14,12 @@ public class ApiResponse<T> {
 
     // 2. Dữ liệu trả về (Payload)
     private T data;
+
+    public static <T> ApiResponse<T> success(T data, String message) {
+        return new ApiResponse<>(true, 200, message, data);
+    }
+
+    public static <T> ApiResponse<T> error(int status, String message) {
+        return new ApiResponse<>(false, status, message, null);
+    }
 }
